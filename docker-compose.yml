@@ -1,0 +1,17 @@
+services:
+  careerbot:
+    build: .
+    image: careerbot:latest
+    container_name: careerbot
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - careerbot-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  careerbot-data:

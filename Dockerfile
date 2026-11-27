@@ -17,5 +17,4 @@ COPY --from=builder /install /usr/local
 COPY --chown=botuser:botuser bot.py llm.py store.py ./
 
 USER botuser
-VOLUME ["/data"]
 CMD ["python", "bot.py"]
